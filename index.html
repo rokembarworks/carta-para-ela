@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Para Você ✨</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Georgia,serif;background:#040814;color:#fff;overflow-x:hidden}
+.sky{position:fixed;inset:0;background:
+radial-gradient(circle at 20% 20%,#fff 1px,transparent 2px),
+radial-gradient(circle at 80% 15%,#fff 1px,transparent 2px),
+radial-gradient(circle at 70% 60%,#fff 1px,transparent 2px),
+radial-gradient(circle at 30% 75%,#fff 1px,transparent 2px),
+linear-gradient(#06142d,#02040a);background-size:220px 220px,180px 180px,260px 260px,200px 200px,100% 100%;animation:move 35s linear infinite}
+@keyframes move{from{background-position:0 0,0 0,0 0,0 0,0 0}to{background-position:220px 220px,-180px 180px,260px -260px,-200px 200px,0 0}}
+.wrap{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:30px}
+.card{width:min(900px,92%);background:rgba(255,255,255,.08);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.15);border-radius:28px;padding:50px;text-align:center;box-shadow:0 0 40px rgba(0,0,0,.5)}
+h1{font-size:3rem;margin:0 0 10px}.magic{color:#ffd86b}
+p{font-size:1.2rem;line-height:1.9}
+button{margin-top:25px;padding:15px 32px;border:none;border-radius:999px;background:linear-gradient(45deg,#f3c969,#b98a2f);font-size:1rem;font-weight:bold;cursor:pointer}
+.fade{animation:f .9s}@keyframes f{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+#story{display:none}
+.footer{margin-top:25px;color:#cfcfcf;font-size:.9rem}
+</style>
+</head>
+<body>
+<div class="sky"></div>
+<div class="wrap">
+<div class="card fade" id="intro">
+<h1>✨ Era uma vez... <span class="magic">você.</span></h1>
+<p>Existem histórias que parecem filmes da Disney.<br>As melhores começam quando duas pessoas se encontram sem imaginar que suas vidas mudarão para sempre.</p>
+<button onclick="start()">Abrir minha carta ❤️</button>
+</div>
+
+<div class="card fade" id="story">
+<h1 id="title"></h1>
+<p id="text"></p>
+<button id="next" onclick="next()">Continuar ✨</button>
+<div class="footer">Feito com todo o meu amor.</div>
+</div>
+</div>
+
+<script>
+const pages=[
+["Antes de você","Eu vivia, sonhava e seguia em frente. Mas ainda não conhecia a melhor parte da minha história."],
+["Então você apareceu","Sem perceber, você mudou a forma como eu vejo o mundo. Tudo ficou mais leve, mais bonito e cheio de sentido."],
+["🏰 Harry Potter","Se existe uma magia verdadeira, ela não está em uma varinha. Ela está em encontrar alguém que faz qualquer lugar parecer casa."],
+["🎵 High School Musical","'We're All In This Together.' Hoje eu entendo que a maior aventura é dividir a vida com quem amamos."],
+["🚗 Dominic Toretto","Dizem que o mais importante é a família. Você se tornou meu porto seguro, minha paz e a pessoa com quem quero construir a minha."],
+["❤️ O que você fez por mim","Você me fez olhar para a vida com outros olhos. Me mostrou que amar é escolher todos os dias. Obrigado por existir."],
+["✨ Final","Se eu pudesse escolher viver mil vidas, em todas elas eu procuraria você. Porque o meu final feliz sempre terá o seu nome.<br><br><strong>Eu te amo infinitamente. ❤️</strong>"]
+];
+let i=0;
+function start(){intro.style.display="none";story.style.display="block";render();}
+function render(){title.innerHTML=pages[i][0];text.innerHTML=pages[i][1];next.innerText=i===pages.length-1?"Fim ❤️":"Continuar ✨";}
+function next(){if(i<pages.length-1){i++;render();}else{document.body.innerHTML='<div class="sky"></div><div class="wrap"><div class="card fade"><h1>❤️ Obrigado por abrir esta carta ❤️</h1><p>Você é a melhor parte da minha vida.<br>Hoje, amanhã e sempre.</p><h2>Eu te amo!</h2></div></div>';}}
+</script>
+</body>
+</html>
